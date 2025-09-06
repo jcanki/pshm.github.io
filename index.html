@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools Persentil Saham</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            background-color: var(--primary-dark);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .tab:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .tab.active {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f1f8ff;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .error {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #fee2e2;
+            color: var(--danger);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .info {
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .info h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .info p {
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                border-radius: 12px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-line"></i> Tools Persentil Saham</h1>
+            <p>Ketahui posisi harga saham dalam 52 minggu terakhir</p>
+        </header>
+
+        <div class="tabs">
+            <div data-page="kalkulator" class="tab active">Kalkulator</div>
+            <div data-page="rumus" class="tab">Rumus</div>
+            <div data-page="tentang" class="tab">Tentang</div>
+        </div>
+
+        <div class="content">
+            <!-- Halaman Kalkulator -->
+            <div id="kalkulator" class="page-content">
+                <form id="calculator-form">
+                    <div class="form-group">
+                        <label for="low">52 WK Low</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-arrow-down"></i>
+                            <input type="text" name="low" id="low" placeholder="Contoh: 1.500 atau 2,000" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="high">52 WK High</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-arrow-up"></i>
+                            <input type="text" name="high" id="high" placeholder="Contoh: 3.000 atau 3,500" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="current">Harga Saham Saat Ini</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-coins"></i>
+                            <input type="text" name="current" id="current" placeholder="Contoh: 2.250 atau 2,250" required>
+                        </div>
+                    </div>
+
+                    <button type="submit"><i class="fas fa-calculator"></i> Hitung Persentil</button>
+                </form>
+
+                <!-- Menampilkan Hasil -->
+                <div id="result-container" class="result hidden">
+                    <i class="fas fa-chart-pie"></i> 
+                    <span id="result-text"></span>
+                </div>
+
+                <!-- Menampilkan Error -->
+                <div id="error-container" class="error hidden">
+                    <i class="fas fa-exclamation-circle"></i> <span id="error-text"></span>
+                </div>
+
+                <div class="info">
+                    <h3><i class="fas fa-info-circle"></i> Petunjuk</h3>
+                    <p>Masukkan harga 52 WK Low, 52 WK High, dan harga saat ini. Anda dapat menggunakan titik atau koma untuk format angka (contoh: 1.500 atau 2,000).</p>
+                </div>
+            </div>
+
+            <!-- Halaman Rumus -->
+            <div id="rumus" class="page-content hidden">
+                <div class="info">
+                    <h3><i class="fas fa-calculator"></i> Rumus Persentil Saham</h3>
+                    <p>Rumus yang digunakan untuk menghitung persentil harga saham adalah:</p>
+                    <p style="text-align: center; font-weight: bold; margin: 15px 0;">
+                        Persentil = [(Harga Sekarang - 52 WK Low) / (52 WK High - 52 WK Low)] × 100
+                    </p>
+                    <p>Keterangan:</p>
+                    <ul style="padding-left: 20px; margin-bottom: 15px;">
+                        <li><strong>52 WK Low</strong>: Harga terendah dalam 52 minggu terakhir</li>
+                        <li><strong>52 WK High</strong>: Harga tertinggi dalam 52 minggu terakhir</li>
+                        <li><strong>Harga Sekarang</strong>: Harga saham saat ini</li>
+                    </ul>
+                    <p>Hasil persentil menunjukkan posisi harga saat ini relatif terhadap rentang harga 52 minggu terakhir. Nilai 0% berarti harga berada di titik terendah, sedangkan 100% berarti harga berada di titik tertinggi.</p>
+                </div>
+            </div>
+
+            <!-- Halaman Tentang -->
+            <div id="tentang" class="page-content hidden">
+                <div class="info">
+                    <h3><i class="fas fa-code"></i> Tentang Tools Ini</h3>
+                    <p>Tools Persentil Saham ini dibuat untuk membantu investor dan trader dalam menganalisis posisi harga saham saat ini relatif terhadap rentang harga 52 minggu terakhir.</p>
+                    <p>Dengan mengetahui persentil, investor dapat menentukan apakah suatu saham berada di area oversold (persentil rendah) atau overbought (persentil tinggi).</p>
+                    <p>Tools ini dirancang dengan antarmuka yang mudah digunakan dan mendukung berbagai format input angka.</p>
+                    <p>Dikembangkan dengan HTML, CSS, dan JavaScript.</p>
+                    <a href="https://t.me/ctrxcv" target="_blank">Telegram</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© <script>document.write(new Date().getFullYear())</script> Tools Persentil Saham | Dibuat dengan <i class="fas fa-heart" style="color: #ef4444;"></i></p>
+        </footer>
+    </div>
+
+    <script>
+        // Fungsi untuk parsing angka dengan format ribuan
+        function parseNumber(str) {
+            // Hapus karakter selain digit, koma, dan titik
+            str = str.replace(/[^\d,.]/g, '');
+            
+            // Jika ada koma sebagai pemisah desimal (format Eropa)
+            if (str.includes(',') && str.includes('.')) {
+                // Format seperti "1.000,50" - hapus titik, ganti koma dengan titik
+                str = str.replace(/\./g, '');
+                str = str.replace(',', '.');
+            } else if (str.includes(',') && !str.includes('.')) {
+                // Format seperti "1,000" atau "1,50"
+                if (str.indexOf(',') <= str.length - 4) {
+                    // Koma sebagai pemisah ribuan (format Indonesia)
+                    str = str.replace(',', '');
+                } else {
+                    // Koma sebagai pemisah desimal (format Eropa)
+                    str = str.replace(',', '.');
+                }
+            } else if (str.includes('.')) {
+                // Format seperti "1.000" atau "1.50"
+                if (str.indexOf('.') <= str.length - 4) {
+                    // Titik sebagai pemisah ribuan (format Indonesia)
+                    str = str.replace(/\./g, '');
+                }
+                // Jika titik sebagai pemisah desimal, biarkan saja
+            }
+            
+            return parseFloat(str);
+        }
+
+        // Fungsi untuk mengelola tab
+        function initTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            const pages = document.querySelectorAll('.page-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const pageId = tab.getAttribute('data-page');
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Show selected page
+                    pages.forEach(page => page.classList.add('hidden'));
+                    document.getElementById(pageId).classList.remove('hidden');
+                });
+            });
+        }
+
+        // Fungsi untuk menangani form submission
+        function initCalculator() {
+            const form = document.getElementById('calculator-form');
+            const resultContainer = document.getElementById('result-container');
+            const resultText = document.getElementById('result-text');
+            const errorContainer = document.getElementById('error-container');
+            const errorText = document.getElementById('error-text');
+            
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Ambil input dari form dan parse
+                const low = parseNumber(document.getElementById('low').value);
+                const high = parseNumber(document.getElementById('high').value);
+                const current = parseNumber(document.getElementById('current').value);
+                
+                // Sembunyikan pesan sebelumnya
+                resultContainer.classList.add('hidden');
+                errorContainer.classList.add('hidden');
+                
+                // Validasi input
+                if (isNaN(low) || isNaN(high) || isNaN(current) || low === 0 || high === 0 || current === 0) {
+                    showError("Harap masukkan semua harga dengan benar!");
+                    return;
+                }
+                
+                if (low >= high) {
+                    showError("52 WK High harus lebih besar dari 52 WK Low!");
+                    return;
+                }
+                
+                if (current < low || current > high) {
+                    showError("Harga saham saat ini harus berada antara 52 WK Low dan 52 WK High!");
+                    return;
+                }
+                
+                // Hitung delta
+                const delta = (high - low) / 100;
+                
+                // Hitung persentil
+                const persentil = ((current - low) / delta);
+                
+                // Tampilkan hasil
+                showResult(persentil);
+            });
+            
+            function showResult(persentil) {
+                resultText.textContent = `Harga saham saat ini berada di persentil ke-${persentil.toFixed(2)}.`;
+                resultContainer.classList.remove('hidden');
+            }
+            
+            function showError(message) {
+                errorText.textContent = message;
+                errorContainer.classList.remove('hidden');
+            }
+        }
+
+        // Format input secara otomatis saat pengguna mengetik
+        function initInputFormatting() {
+            const inputs = document.querySelectorAll('input[type="text"]');
+            
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    let value = this.value.replace(/\./g, '').replace(',', '.');
+                    if (!isNaN(value) && value !== '') {
+                        // Format angka dengan titik sebagai pemisah ribuan
+                        this.value = parseFloat(value).toLocaleString('id-ID');
+                    }
+                });
+                
+                input.addEventListener('focus', function() {
+                    this.value = this.value.replace(/\./g, '');
+                });
+            });
+        }
+
+        // Inisialisasi aplikasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            initTabs();
+            initCalculator();
+            initInputFormatting();
+        });
+    </script>
+</body>
+</html>
